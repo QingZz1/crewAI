@@ -1,4 +1,3 @@
-import json
 import tempfile
 from pathlib import Path
 from unittest import mock
@@ -116,9 +115,8 @@ class TestProviderFunctions:
     @mock.patch("builtins.open", new_callable=mock.mock_open, read_data='{"key": [1, 2, 3]}')
     def test_read_cache_file_handles_invalid_format(self, mock_file, mock_cache_file):
         """Test that read_cache_file handles invalid data format properly."""
-        with mock.patch.object(Path, "exists", return_value=True):
-            with mock.patch("json.load", return_value=["not", "a", "dict"]):
-                result = read_cache_file(mock_cache_file)
+        with mock.patch.object(Path, "exists", return_value=True), mock.patch("json.load", return_value=["not", "a", "dict"]):
+            result = read_cache_file(mock_cache_file)
 
         assert result is None
         mock_file.assert_called_once_with(mock_cache_file, "r")

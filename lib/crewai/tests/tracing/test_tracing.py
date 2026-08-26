@@ -331,6 +331,9 @@ class TestTraceListenerSetup:
             with patch.object(
                 TraceCollectionListener, "setup_listeners"
             ) as mock_listener_setup:
+                # Reset singleton state to allow re-initialization
+                TraceCollectionListener._initialized = False
+                TraceCollectionListener._listeners_setup = False
                 FlowExample()
                 assert mock_listener_setup.call_count >= 1
 

@@ -378,6 +378,7 @@ class EventListener(BaseEventListener):
 
         @crewai_event_bus.on(LLMGuardrailStartedEvent)
         def on_llm_guardrail_started(source, event: LLMGuardrailStartedEvent):
+            assert isinstance(event.guardrail, str)
             guardrail_name = (
                 event.guardrail[:50] + "..."
                 if len(event.guardrail) > 50

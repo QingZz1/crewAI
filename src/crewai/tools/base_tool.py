@@ -11,6 +11,7 @@ from pydantic import (
     field_validator,
 )
 from pydantic import BaseModel as PydanticBaseModel
+from typing import Optional
 
 from crewai.tools.structured_tool import CrewStructuredTool
 

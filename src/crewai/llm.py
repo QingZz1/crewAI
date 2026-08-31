@@ -380,7 +380,7 @@ class LLM(BaseLLM):
         self.batch_mode = batch_mode
         self.batch_size = batch_size or 10
         self.batch_timeout = batch_timeout
-        self._batch_requests = []
+        self._batch_requests: list[dict] = []
         self._current_batch_job = None
 
         litellm.drop_params = True

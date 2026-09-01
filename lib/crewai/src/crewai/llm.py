@@ -972,6 +972,9 @@ class LLM(BaseLLM):
             # length issues appropriately.
             if response_model:
                 params["response_model"] = response_model
+            # Ensure the llm_provider is present in params for litellm.completion
+            if "llm_provider" not in params:
+                params["llm_provider"] = "litellm"
             response = litellm.completion(**params)
 
         except ContextWindowExceededError as e:

@@ -300,7 +300,7 @@ class TestTraceListenerSetup:
     def test_trace_listener_setup_correctly_for_crew(self):
         """Test that trace listener is set up correctly when enabled"""
 
-        with patch.dict(os.environ, {"CREWAI_TRACING_ENABLED": "true"}):
+        with patch.dict(os.environ, {"CREWAI_TRACING_ENABLED": "true", "OTEL_SDK_DISABLED": "false"}):
             agent = Agent(
                 role="Test Agent",
                 goal="Test goal",
@@ -322,7 +322,7 @@ class TestTraceListenerSetup:
     def test_trace_listener_setup_correctly_for_flow(self):
         """Test that trace listener is set up correctly when enabled"""
 
-        with patch.dict(os.environ, {"CREWAI_TRACING_ENABLED": "true"}):
+        with patch.dict(os.environ, {"CREWAI_TRACING_ENABLED": "true", "OTEL_SDK_DISABLED": "false"}):
             class FlowExample(Flow):
                 @start()
                 def start(self):

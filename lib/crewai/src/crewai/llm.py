@@ -521,6 +521,11 @@ class LLM(BaseLLM):
             **self.additional_params,
         }
 
+        # Add custom_llm_provider if available (required by litellm for certain models)
+        custom_provider = self._get_custom_llm_provider()
+        if custom_provider is not None:
+            params["custom_llm_provider"] = custom_provider
+
         # Remove None values from params
         return {k: v for k, v in params.items() if v is not None}
 

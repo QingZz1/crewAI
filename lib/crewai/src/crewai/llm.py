@@ -495,8 +495,13 @@ class LLM(BaseLLM):
         formatted_messages = self._format_messages_for_provider(messages)
 
         # --- 2) Prepare the parameters for the completion call
+        # For LiteLLM, ensure model has provider prefix when not already present
+        model = self.model
+        if self.is_litellm and "/" not in model:
+            # Default to openai provider for models without provider prefix
+            model = f"openai/{model}"
         params = {
-            "model": self.model,
+            "model": model,
             "messages": formatted_messages,
             "timeout": self.timeout,
             "temperature": self.temperature,
